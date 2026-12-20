@@ -1,50 +1,58 @@
 # fish-agy
 
-为 Antigravity CLI（`agy`）提供 Fish 的 Tab 补全。补全规则基于 `agy 1.5.31`，按 Tab 时不会启动 `agy`。模型名、项目名、会话 ID 和已安装插件名需要手动输入。
+Tab completions for the Antigravity CLI (`agy`) in Fish.
 
-## 试用
+The completion rules are based on `agy 1.5.31`. Fish suggests commands, options, and values without running `agy`. Enter model names, project names, conversation IDs, and installed plugin names manually.
 
-在仓库根目录的 Fish 会话中运行以下命令，立即加载补全并查看执行模式的候选值。
+## Try it out
+
+From the repository root, run these commands in Fish to load the completions for the current session and list the available execution modes.
 
 ```fish
 source completions/agy.fish
 complete -C 'agy --mode '
 ```
 
-在命令行输入下表中的内容，留一个空格再按 Tab。
+To try an example below, type the command, add a space, and press Tab.
 
-| 输入 | 补全内容 |
+| Command | Suggested completions |
 | --- | --- |
-| `agy` | 顶层子命令，如 `acp`、`conversations`、`mcp`、`plugin` |
-| `agy --mode` | `accept-edits`、`auto`、`plan` |
-| `agy --effort` | `none`、`low`、`medium`、`high`、`xhigh`、`max` |
-| `agy --add-dir` | 本地目录 |
-| `agy conversations list --sort` | `age`、`size` |
-| `agy mcp add --type` | `http`、`stdio` |
-| `agy plugin import` | `claude`、`gemini` |
-| `agy remote-control` | `start`、`status`、`stop` |
+| `agy` | Top-level commands such as `acp`, `conversations`, `mcp`, and `plugin` |
+| `agy --mode` | `accept-edits`, `auto`, `plan` |
+| `agy --effort` | `none`, `low`, `medium`, `high`, `xhigh`, `max` |
+| `agy --add-dir` | Local directories |
+| `agy conversations list --sort` | `age`, `size` |
+| `agy mcp add --type` | `http`, `stdio` |
+| `agy plugin import` | `claude`, `gemini` |
+| `agy remote-control` | `start`, `status`, `stop` |
 
-查看选项时，输入 `agy plugins validate --` 后直接按 Tab，即可看到 `--strict`、`--json` 和 `--help`。`plugins` 和 `plugin` 共用补全规则。`agy mcp add` 的选项需要写在服务器名称前。
+To see option names, type `agy plugins validate --` and press Tab immediately after the two hyphens. Fish suggests `--strict`, `--json`, and `--help`. The `plugin` and `plugins` commands share the same completions.
 
-## 安装
+For `agy mcp add`, place options before the server name.
 
-使用 [Fisher](https://github.com/jorgebucaran/fisher) 从本地仓库安装，在仓库根目录运行以下命令。
+## Installation
+
+To install the plugin from a local checkout with [Fisher](https://github.com/jorgebucaran/fisher), run this command from the repository root.
 
 ```fish
 fisher install $PWD
 ```
 
-也可以手动复制补全文件。新开 Fish 会话后，输入 `agy` 并按空格和 Tab 即可使用。
+Alternatively, copy the completion file into your Fish configuration directory.
 
 ```fish
 mkdir -p "$__fish_config_dir/completions"
 cp -i completions/agy.fish "$__fish_config_dir/completions/agy.fish"
 ```
 
-## 测试
+Open a new Fish session, type `agy` followed by a space, and press Tab.
 
-在仓库根目录运行以下命令。测试直接加载本地文件，通过 Fish 的 `complete -C` 检查候选项，无需安装插件或登录账号。
+## Tests
+
+Run the tests from the repository root.
 
 ```fish
 fish --no-config tests/agy.fish
 ```
+
+The tests load the local completion file and check suggestions with Fish's `complete -C`. You can run them without installing the plugin or signing in.
